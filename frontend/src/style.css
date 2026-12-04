@@ -363,3 +363,75 @@ td{border-bottom:1px solid #eef4f3;padding:14px 16px;color:#35504d}
   .report-banner{flex-direction:column;align-items:flex-start;padding:24px}.donut-wrap{flex-direction:column;align-items:stretch}.donut{margin:auto}
   .profile-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-fields label:last-child{grid-column:span 2}.profile-result .button{width:100%}.insight-callout{flex-wrap:wrap}.role-stats{gap:10px}}
 @media(max-width:430px){.stat-grid{gap:10px}.stat-value small{display:block;margin-top:4px}.form-three{gap:6px}.form-three input{padding:0 8px}.composer-bar{flex-wrap:wrap}.composer-bar .button{width:100%}.char-count{margin-left:auto}.segmented button{font-size:12px;gap:4px;padding:10px 2px}}
+
+/* ---- guide page ---- */
+.guide-hero{text-align:center;max-width:720px;margin:0 auto 72px}
+.guide-hero h1{font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-.045em;line-height:1.28;margin:14px 0 16px}
+.guide-hero h1 em{font-style:normal;color:var(--teal)}
+.guide-hero>p{color:var(--muted);font-size:16px;line-height:1.85}
+.guide-hero .hero-actions{justify-content:center;margin-top:28px}
+.guide-toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.guide-toc a{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:var(--muted);transition:border-color .2s,color .2s}
+.guide-toc a:hover{border-color:var(--teal);color:var(--ink)}
+.guide-section{margin-bottom:92px;scroll-margin-top:100px}
+.guide-steps{display:grid;gap:56px}
+.guide-step{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.guide-step:nth-child(even) .guide-shot{order:2}
+.guide-shot{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #0e2a2d14;background:#fff}
+.guide-shot img{width:100%;display:block}
+.guide-step-num{width:40px;height:40px;flex:none;border-radius:999px;background:linear-gradient(135deg,#14a08f,var(--teal-d));color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 17px var(--num)}
+.guide-step h3{font-size:21px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:12px;margin:0}
+.guide-step>p{margin:14px 0 0;color:#48605d;font-size:15px;line-height:1.8}
+.guide-points{margin:16px 0 0;display:grid;gap:8px;list-style:none;padding:0}
+.guide-points li{display:flex;gap:8px;font-size:14px;color:#35504d;line-height:1.6}
+.guide-points svg{color:var(--teal);margin-top:3px;flex:none}
+.guide-dark{background:linear-gradient(160deg,#0e2a2d,#123f3d);color:#fff;border-radius:28px;padding:48px 44px}
+.guide-dark .section-heading{margin-bottom:36px}
+.guide-dark .eyebrow{color:#5fe0cd}
+.guide-dark h2{color:#fff;margin-bottom:0}
+.guide-pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;list-style:none;padding:0;margin:0}
+.guide-pipeline li{position:relative;text-align:center;background:#ffffff12;border:1px solid #ffffff1f;border-radius:18px;padding:28px 14px 20px}
+.guide-pipe-num{position:absolute;top:10px;left:14px;font:800 11px var(--num);color:#5fe0cd;letter-spacing:.1em}
+.guide-pipe-icon{display:inline-flex;width:46px;height:46px;border-radius:14px;background:#14a08f33;color:#5fe0cd;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px}
+.guide-pipeline b{display:block;font-size:14.5px}
+.guide-pipeline .d{display:block;margin-top:5px;font-size:12px;color:#b9d6d2}
+.guide-dark-note{text-align:center;color:#b9d6d2;font-size:13.5px;line-height:1.8;margin:28px 0 0}
+.guide-dark-note b{color:#5fe0cd}
+.guide-tech{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide-tech .panel{padding:24px}
+.guide-tech-icon{width:44px;height:44px;border-radius:14px;background:var(--teal-l);color:var(--teal-d);display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.guide-tech h3{font-size:16.5px;font-weight:800;margin:14px 0 8px;letter-spacing:-.02em}
+.guide-tech p{font-size:13.5px;color:#48605d;line-height:1.75;margin:0}
+.guide-repo{margin-top:16px;display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:22px;background:var(--teal-l);border:1px solid #0d8a7c2e}
+.guide-repo .repo-icon{width:46px;height:46px;flex:none;border-radius:14px;background:#0e2a2d;color:#5fe0cd;display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.guide-repo h3{font-size:16px;font-weight:800;margin:0}
+.guide-repo p{font-size:13px;color:#48605d;margin:4px 0 0}
+.guide-repo .button{margin-left:auto;flex:none}
+.guide-notice{display:flex;gap:12px;padding:18px 22px;border-radius:18px;background:#fdf6e7;border:1px solid #ecd9a8;font-size:13.5px;line-height:1.7;color:#7a5b16;margin-bottom:18px}
+.guide-notice svg{color:#c8912a;margin-top:2px;flex:none}
+.faq-item{border:1px solid var(--line);border-radius:18px;background:#fff;margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 22px;font-size:15px;font-weight:700;color:var(--ink);text-align:left;background:none;border:0;cursor:pointer;font-family:inherit}
+.faq-q .fq{display:flex;align-items:center;gap:10px}
+.faq-q .qicon{color:var(--teal);flex:none}
+.faq-q .chev{color:#9fb3b0;transition:transform .25s}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{padding:16px 22px 18px;font-size:14px;color:#48605d;line-height:1.85;border-top:1px solid #f0f4f3;margin:0}
+.guide-cta{background:linear-gradient(160deg,#0e2a2d,#123f3d);color:#fff;border-radius:28px;padding:56px 40px;text-align:center;margin-bottom:24px}
+.guide-cta .cta-icon{font-size:30px;color:#5fe0cd}
+.guide-cta h2{font-size:clamp(24px,2.6vw,34px);font-weight:900;letter-spacing:-.04em;margin:16px 0 12px}
+.guide-cta p{color:#b9d6d2;font-size:14.5px;max-width:520px;margin:0 auto 28px;line-height:1.8}
+.guide-cta .hero-actions{justify-content:center}
+.guide-cta .button-outline{border-color:#ffffff40;background:#ffffff14;color:#fff}
+
+@media(max-width:900px){
+  .guide-step{grid-template-columns:1fr;gap:22px}
+  .guide-step:nth-child(even) .guide-shot{order:0}
+  .guide-tech{grid-template-columns:1fr 1fr}
+  .guide-pipeline{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .guide-tech{grid-template-columns:1fr}
+  .guide-repo{flex-wrap:wrap}
+  .guide-repo .button{width:100%}
+  .guide-pipeline{grid-template-columns:1fr 1fr}
+}

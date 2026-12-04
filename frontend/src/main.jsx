@@ -4,8 +4,9 @@ import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useNavigate }
 import { FontAwesomeIcon as Icon } from '@fortawesome/react-fontawesome'
 import {
   faAppleWhole, faArrowRight, faBolt, faCircleInfo, faRightToBracket, faArrowUp, faArrowUpRightFromSquare, faBookMedical, faBowlRice, faCalculator, faCalendarDays, faChartPie,
-  faChartSimple, faCheck, faChevronRight, faCircleCheck, faCircleExclamation, faDatabase, faDroplet, faDrumstickBite, faEnvelope, faEye, faEyeSlash,
-  faCamera, faFileShield, faFire, faHandHoldingMedical, faHeartPulse, faLock, faNotesMedical, faPenToSquare, faPlus, faServer, faShieldHeart,
+  faChartSimple, faCheck, faChevronRight, faCircleCheck, faCircleExclamation, faCloudArrowUp, faDatabase, faDroplet, faDrumstickBite, faEnvelope, faEye, faEyeSlash,
+  faBrain, faCamera, faChevronDown, faCircleQuestion, faFileShield, faFire, faGaugeHigh, faGraduationCap, faHandHoldingMedical, faHeartPulse, faLayerGroup,
+  faLock, faNotesMedical, faPenToSquare, faPlay, faPlus, faServer, faShieldHalved, faShieldHeart,
   faSpinner, faStethoscope, faTrashCan, faTriangleExclamation, faUser, faUserShield, faUsers, faUserXmark, faUtensils, faWandMagicSparkles, faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import { faGithub, faGoogle } from '@fortawesome/free-brands-svg-icons'
@@ -23,6 +24,7 @@ const navItems = [
   { to: '/dashboard', label: '건강 대시보드', icon: faHeartPulse },
   { to: '/journal', label: '식단 기록', icon: faUtensils },
   { to: '/insights', label: '영양 리포트', icon: faChartSimple },
+  { to: '/guide', label: '활용 가이드', icon: faGraduationCap },
 ]
 const roleLabels = { user: '일반 사용자', admin: '관리자', viewer: '테스트 관리자' }
 const MEAL_TYPES = ['아침', '점심', '저녁', '간식']
@@ -173,7 +175,7 @@ function App() {
         <Brand />
         <nav className="desktop-nav" aria-label="주 메뉴">
           {user ? links.map(({ to, label, icon }) => <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'active' : ''}><Icon icon={icon} /> {label}</NavLink>) : <>
-            <a href="/#care">케어 방식</a><a href="/#features">주요 기능</a><a href="/#trust">신뢰와 보안</a>
+            <a href="/#care">케어 방식</a><a href="/#features">주요 기능</a><a href="/#trust">신뢰와 보안</a><NavLink to="/guide" className={({ isActive }) => isActive ? 'active' : ''}>활용 가이드</NavLink>
           </>}
         </nav>
         <div className="header-actions">
@@ -192,7 +194,7 @@ function App() {
       {user && <div className="drawer-user"><span className="user-avatar"><Icon icon={faUser} /></span><div><strong>{user.name}</strong><em className={`role-badge role-${user.role}`}>{roleLabels[user.role]}</em></div></div>}
       <nav aria-label="모바일 메뉴">
         {user ? links.map(({ to, label, icon }) => <NavLink key={to} to={to}><Icon icon={icon} /> {label} <Icon className="nav-chevron" icon={faChevronRight} /></NavLink>) :
-          <><Link to="/"><Icon icon={faHeartPulse} /> 홈 <Icon className="nav-chevron" icon={faChevronRight} /></Link><a href="/#care" onClick={() => setDrawer(false)}><Icon icon={faStethoscope} /> 케어 방식 <Icon className="nav-chevron" icon={faChevronRight} /></a><a href="/#features" onClick={() => setDrawer(false)}><Icon icon={faWandMagicSparkles} /> 주요 기능 <Icon className="nav-chevron" icon={faChevronRight} /></a><a href="/#trust" onClick={() => setDrawer(false)}><Icon icon={faShieldHeart} /> 신뢰와 보안 <Icon className="nav-chevron" icon={faChevronRight} /></a></>}
+          <><Link to="/"><Icon icon={faHeartPulse} /> 홈 <Icon className="nav-chevron" icon={faChevronRight} /></Link><a href="/#care" onClick={() => setDrawer(false)}><Icon icon={faStethoscope} /> 케어 방식 <Icon className="nav-chevron" icon={faChevronRight} /></a><a href="/#features" onClick={() => setDrawer(false)}><Icon icon={faWandMagicSparkles} /> 주요 기능 <Icon className="nav-chevron" icon={faChevronRight} /></a><a href="/#trust" onClick={() => setDrawer(false)}><Icon icon={faShieldHeart} /> 신뢰와 보안 <Icon className="nav-chevron" icon={faChevronRight} /></a><Link to="/guide" onClick={() => setDrawer(false)}><Icon icon={faGraduationCap} /> 활용 가이드 <Icon className="nav-chevron" icon={faChevronRight} /></Link></>}
       </nav>
       <div className="drawer-bottom">{user ? <button className="button button-outline" onClick={logout}>로그아웃</button> : <Link className="button button-primary" to="/login">로그인 / 시작하기 <Icon icon={faArrowRight} /></Link>}</div>
     </aside>
@@ -205,6 +207,7 @@ function App() {
         <Route path="/insights" element={gate(<Insights token={token} user={user} onWithdraw={logout} />)} />
         <Route path="/admin" element={staff ? <Admin token={token} user={user} /> : user ? <AdminOnly /> : <Login onLogin={signedIn} />} />
         <Route path="/policy" element={<Policy />} />
+        <Route path="/guide" element={<Guide signedIn={Boolean(user)} />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </main>
@@ -222,7 +225,7 @@ function Footer({ signedIn }) {
         <div className="footer-social"><a href={REPO} target="_blank" rel="noopener" aria-label="GitHub 저장소"><Icon icon={faGithub} /></a><a href="https://fsclass-n.github.io/healthpick/" target="_blank" rel="noopener" aria-label="포트폴리오"><Icon icon={faBookMedical} /></a><a href={`${REPO}/issues`} target="_blank" rel="noopener" aria-label="문의하기"><Icon icon={faEnvelope} /></a></div></div>
       <div><h4>서비스</h4><Link to="/dashboard">건강 대시보드</Link><Link to="/journal">AI 식단 기록</Link><Link to="/insights">영양 리포트</Link><Link to="/insights#goal">맞춤 목표 설정</Link></div>
       <div><h4>데이터 · 기술</h4><a href="https://www.data.go.kr/data/15127578/openapi.do" target="_blank" rel="noopener">식품영양성분 DB 출처 <Icon icon={faArrowUpRightFromSquare} /></a><a href={docs} target="_blank" rel="noopener">API 문서 <Icon icon={faArrowUpRightFromSquare} /></a><a href={`${apiBase}/api/health`} target="_blank" rel="noopener">서비스 상태 <Icon icon={faArrowUpRightFromSquare} /></a></div>
-      <div><h4>고객 지원</h4><Link to="/policy#privacy">개인정보 처리 안내</Link><Link to="/policy#terms">서비스 이용 안내</Link><Link to="/policy#ai">AI 기능 안내</Link><a href={`${REPO}/issues`} target="_blank" rel="noopener">문의 · 오류 신고 <Icon icon={faArrowUpRightFromSquare} /></a></div>
+      <div><h4>고객 지원</h4><Link to="/guide">활용 가이드</Link><Link to="/policy#privacy">개인정보 처리 안내</Link><Link to="/policy#terms">서비스 이용 안내</Link><Link to="/policy#ai">AI 기능 안내</Link><a href={`${REPO}/issues`} target="_blank" rel="noopener">문의 · 오류 신고 <Icon icon={faArrowUpRightFromSquare} /></a></div>
     </div>
     <div className="footer-notice"><Icon icon={faStethoscope} /><p><strong>의료 안내</strong> healthpick의 목표치와 분석 결과는 일반적인 공식과 공공데이터로 계산한 참고 정보이며, 의사·영양사의 진단이나 처방을 대신하지 않습니다. 질환, 임신, 식이 제한이 있다면 전문가와 상담하세요.</p></div>
     <div className="footer-bottom">
@@ -785,6 +788,121 @@ function Policy() {
       <li>목표치와 분석 결과는 Mifflin-St Jeor 공식과 일반적인 영양소 비율로 계산한 참고 정보이며, 의료 진단·처방을 대신하지 않습니다.</li>
       <li>공공데이터 수치는 제조사·조리법에 따라 실제와 다를 수 있습니다.</li>
       <li>테스트 계정은 여러 사람이 함께 쓰는 공용 계정이므로 실제 개인 정보를 입력하지 마세요.</li></ul></section>
+  </div></div>
+}
+
+const GUIDE_STEPS = [
+  {
+    image: '/images/guide/login.jpg', alt: '로그인 화면 — 일반 사용자와 관리자 테스트 계정 버튼',
+    title: '테스트 계정으로 바로 로그인',
+    body: '회원가입 없이 바로 체험할 수 있습니다. 로그인 화면 위쪽의 "일반 사용자" 버튼을 누르면 클릭 한 번으로 로그인되어 대시보드로 이동합니다.',
+    points: ['일반 사용자 · 관리자 버튼 클릭 한 번으로 접속', 'Google · Naver · Kakao 소셜 로그인도 지원', '직접 회원가입하면 나만의 기록 공간 사용'],
+  },
+  {
+    image: '/images/guide/journal.jpg', alt: '식단 기록 화면 — AI 문장 기록과 초안 확인',
+    title: '한 문장으로 식단 기록',
+    body: '식단 기록 페이지에서 "점심에 비빔밥 한 그릇이랑 계란후라이 먹었어"처럼 말하듯 적으면 AI가 음식·식사 구분·섭취량으로 나눠 줍니다. 나뉜 초안을 확인·수정한 뒤 저장하면 끝입니다.',
+    points: ['문장 입력 → 항목 분리 → 초안 확인 → 저장', '영양값은 AI가 아니라 공공데이터가 계산', '사진 첨부 기록과 음식 검색 기록도 지원'],
+  },
+  {
+    image: '/images/guide/dashboard.jpg', alt: '건강 대시보드 — 오늘의 영양 균형과 식단 목록',
+    title: '대시보드에서 오늘의 균형 확인',
+    body: '로그인하면 대시보드에 하루 목표 대비 열량·탄수화물·단백질·지방 진행률이 보입니다. 영양 리포트 페이지에서는 최근 7일 열량 추이와 상황별 안내 문구를 확인할 수 있습니다.',
+    points: ['하루 목표 대비 4대 영양소 진행률', '최근 7일 열량 추이와 안내 문구', '신체 정보로 맞춤 목표 재설정'],
+  },
+  {
+    image: '/images/guide/admin.jpg', alt: '회원 관리 화면 — 테스트 관리자 읽기 전용',
+    title: '관리자 화면도 체험',
+    body: '로그인 화면의 "관리자" 버튼은 읽기 전용 테스트 관리자로 접속됩니다. 회원 목록과 권한 구조를 그대로 볼 수 있고, 실제 회원 정보는 가려서 표시됩니다.',
+    points: ['테스트 관리자: 조회만 가능한 읽기 전용', '실제 회원의 이름·이메일은 마스킹 표시', '실제 관리자는 권한 변경·회원 삭제 가능'],
+  },
+]
+const GUIDE_PIPELINE = [
+  { icon: faPenToSquare, label: '문장 기록', desc: '말하듯 한 줄 입력' },
+  { icon: faBrain, label: 'AI 항목 분리', desc: 'Gemini · 규칙 분석기' },
+  { icon: faDatabase, label: '영양 계산', desc: '공공데이터 100g × 섭취량' },
+  { icon: faCalculator, label: '목표 비교', desc: 'Mifflin-St Jeor' },
+  { icon: faChartSimple, label: '리포트', desc: '진행률 · 7일 추이' },
+]
+const GUIDE_TECH = [
+  { icon: faBrain, title: 'AI는 나누기만, 계산은 공공데이터', body: 'Gemini가 문장을 음식·식사·섭취량으로 구조화하면, 열량·단백질·탄수화물·지방은 식약처 DB의 100g 기준값으로 계산합니다. API 키가 없거나 실패해도 서버 내 규칙 분석기가 이어받아 항상 동작합니다.' },
+  { icon: faCloudArrowUp, title: '공공데이터 자동 동기화', body: 'GitHub Actions가 매주 식품의약품안전처 식품영양성분DB를 수집·정제해 TiDB에 적재합니다. 서비스 서버와 분리된 배치라 대량 수집이 응답 속도에 영향을 주지 않습니다.' },
+  { icon: faCalculator, title: '개인 맞춤 영양 목표', body: '나이·성별·키·몸무게·활동량으로 Mifflin-St Jeor 기초대사량을 계산하고, 탄수화물 50 : 단백질 20 : 지방 30 비율로 하루 목표를 정합니다.' },
+  { icon: faShieldHalved, title: '3단계 권한과 계정 보호', body: '일반 사용자 · 관리자 · 읽기 전용 테스트 관리자. 권한은 서버가 매 요청마다 확인하고, 비밀번호는 Argon2 해시, 탈퇴 시 식단·신체 정보는 즉시 삭제됩니다.' },
+  { icon: faLayerGroup, title: '풀스택 단일 저장소', body: 'React 19 + Vite + Tailwind 프런트엔드와 FastAPI + SQLAlchemy 백엔드, 공공데이터 수집 RPA, 15개 자동 테스트까지 하나의 저장소에서 관리합니다.' },
+  { icon: faServer, title: 'Docker 기반 자동 배포', body: 'main 브랜치 푸시가 Render Docker Web Service 재배포로 이어지고, /api/health 헬스체크가 기동을 확인합니다. Netlify는 보조 채널로 같은 프런트를 제공합니다.' },
+]
+const GUIDE_FAQS = [
+  { q: '설치 없이 바로 써볼 수 있나요?', a: '네, 웹 서비스입니다. 로그인 화면의 테스트 계정 버튼을 누르면 가입 없이 바로 모든 기능을 체험할 수 있습니다. 무료 플랜이라 첫 접속 시 서버가 깨어나는 데 약 30초가 걸릴 수 있습니다.' },
+  { q: '테스트 계정에 제 기록을 남겨도 되나요?', a: '테스트 계정은 여러 사람이 함께 쓰는 공용 계정이라 다른 방문자도 기록을 볼 수 있습니다. 실제 식단과 신체 정보는 직접 회원가입해서 사용하세요. 본인 기록은 본인만 볼 수 있습니다.' },
+  { q: 'AI가 문장을 잘못 나누면 어떻게 되나요?', a: '저장 전 초안 확인 단계에서 음식명·식사 구분·섭취량을 직접 고칠 수 있습니다. 영양값은 AI가 만들지 않고 공공데이터로 계산하므로, 문장 분리만 맞으면 수치는 정확합니다.' },
+  { q: '문장이 잘 안 나뉘는 음식이 있어요', a: 'Gemini가 실패하면 서버 내 규칙 분석기가 같은 방식으로 나눕니다. 그래도 애매하면 음식 검색으로 직접 찾아 추가할 수 있습니다. 검색 기록은 공공데이터 1,095개 식품에서 찾습니다.' },
+  { q: '탈퇴는 어떻게 하나요?', a: '영양 리포트 페이지 맨 아래 "계정 관리"에서 탈퇴할 수 있습니다. 이메일 가입자는 비밀번호를 한 번 더 확인하고, 탈퇴 즉시 식단 기록·영양 목표·계정 정보가 모두 삭제됩니다. 테스트 계정은 탈퇴할 수 없습니다.' },
+]
+function Guide({ signedIn }) {
+  const [open, setOpen] = useState(0)
+  const location = useLocation()
+  useEffect(() => { if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth' }), 100) }, [location.hash])
+  return <div className="app-page"><div className="container guide">
+    <section className="guide-hero">
+      <span className="eyebrow"><Icon icon={faGraduationCap} /> 활용 가이드</span>
+      <h1>처음이어도, <em>3분이면 충분합니다.</em></h1>
+      <p>healthpick은 문장 한 줄로 식단을 기록하고, 공공데이터로 나에게 맞는 영양 목표를 보여 주는 헬스케어 웹 서비스입니다. 설치 없이 테스트 계정 하나로 모든 기능을 체험할 수 있습니다.</p>
+      <div className="hero-actions"><Link className="button button-primary button-large" to="/login"><Icon icon={faBolt} /> 지금 바로 체험하기</Link><a className="button button-outline button-large" href="https://fsclass-n.github.io/healthpick/#theater" target="_blank" rel="noopener"><Icon icon={faPlay} /> 발표 · 시연 영상</a></div>
+      <nav className="guide-toc" aria-label="가이드 목차">{[['#quickstart', '3분 빠른 시작'], ['#how-it-works', '작동 원리'], ['#engineering', '기술 하이라이트'], ['#faq', 'FAQ']].map(([href, label]) => <a key={href} href={href}>{label}</a>)}</nav>
+    </section>
+
+    <section className="guide-section" id="quickstart">
+      <div className="section-heading center"><span className="eyebrow">QUICK START</span><h2>3분 빠른 시작</h2><p>로그인부터 리포트 확인까지, 네 단계면 끝납니다.</p></div>
+      <div className="guide-steps">
+        {GUIDE_STEPS.map((step, i) => <div key={step.title} className="guide-step">
+          <div className="guide-shot"><img src={step.image} alt={step.alt} loading="lazy" /></div>
+          <div><h3><span className="guide-step-num">{i + 1}</span>{step.title}</h3><p>{step.body}</p>
+            <ul className="guide-points">{step.points.map((point) => <li key={point}><Icon icon={faCircleCheck} />{point}</li>)}</ul></div>
+        </div>)}
+      </div>
+    </section>
+
+    <section className="guide-section" id="how-it-works">
+      <div className="guide-dark">
+        <div className="section-heading center"><span className="eyebrow">HOW IT WORKS</span><h2>문장 한 줄이 리포트가 되기까지, 다섯 단계</h2></div>
+        <ol className="guide-pipeline">{GUIDE_PIPELINE.map((step, i) => <li key={step.label}><span className="guide-pipe-num">{String(i + 1).padStart(2, '0')}</span><span className="guide-pipe-icon"><Icon icon={step.icon} /></span><b>{step.label}</b><span className="d">{step.desc}</span></li>)}</ol>
+        <p className="guide-dark-note">AI가 모든 것을 결정하지 않습니다 — <b>AI는 문장을 나누기만 하고, 영양값 계산은 공공데이터가, 최종 확인은 사람이</b> 합니다. 이 역할 분리가 기록을 믿을 수 있게 만드는 핵심 설계입니다.</p>
+      </div>
+    </section>
+
+    <section className="guide-section" id="engineering">
+      <div className="section-heading"><span className="eyebrow">ENGINEERING</span><h2>기술 하이라이트</h2><p>화면 뒤에서 실제로 일어나는 일들입니다.</p></div>
+      <div className="guide-tech">{GUIDE_TECH.map((item) => <div key={item.title} className="panel"><span className="guide-tech-icon"><Icon icon={item.icon} /></span><h3>{item.title}</h3><p>{item.body}</p></div>)}</div>
+      <div className="guide-repo">
+        <span className="repo-icon"><Icon icon={faGithub} /></span>
+        <div><h3>전체 소스 코드와 문서가 공개되어 있습니다</h3><p>저장소의 README와 docs/에 설계서, 진행일지, 배포 가이드, 발표 자료까지 모두 정리되어 있습니다.</p></div>
+        <a className="button button-primary" href={REPO} target="_blank" rel="noopener">GitHub 저장소 <Icon icon={faArrowRight} /></a>
+      </div>
+    </section>
+
+    <section className="guide-section" id="faq">
+      <div className="section-heading center"><span className="eyebrow">FAQ</span><h2>자주 묻는 질문</h2></div>
+      <div className="guide-notice"><Icon icon={faTriangleExclamation} /><div><strong>시연 서버 이용 안내</strong> — 무료 플랜 서버라 첫 접속 시 깨어나는 데 약 30초가 걸릴 수 있습니다. 테스트 계정은 공용 계정이므로 실제 개인 정보·식단 사진은 직접 가입한 계정에서만 사용해 주세요.</div></div>
+      <div className="faq-list">{GUIDE_FAQS.map((faq, i) => <div key={faq.q} className={`faq-item ${open === i ? 'open' : ''}`}>
+        <button type="button" className="faq-q" onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i}>
+          <span className="fq"><Icon icon={faCircleQuestion} className="qicon" />{faq.q}</span>
+          <Icon icon={faChevronDown} className="chev" />
+        </button>
+        {open === i && <p className="faq-a">{faq.a}</p>}
+      </div>)}</div>
+    </section>
+
+    <section className="guide-cta">
+      <Icon icon={faGaugeHigh} className="cta-icon" />
+      <h2>이제 직접 해볼 차례입니다</h2>
+      <p>{signedIn ? '지금 먹은 식사 한 줄을 기록해 보세요. 목표와 비교한 오늘의 균형이 바로 보입니다.' : '테스트 계정으로 로그인하고 한 문장으로 식단을 기록해 보세요. 3분이면 기록부터 리포트까지 확인할 수 있습니다.'}</p>
+      <div className="hero-actions">
+        {signedIn
+          ? <><Link className="button button-light" to="/journal"><Icon icon={faWandMagicSparkles} /> 식단 기록하기</Link><Link className="button button-outline" to="/insights">영양 리포트 보기 <Icon icon={faArrowRight} /></Link></>
+          : <><Link className="button button-light" to="/login"><Icon icon={faBolt} /> 테스트 계정으로 체험</Link><Link className="button button-outline" to="/login?mode=register">무료로 시작하기 <Icon icon={faArrowRight} /></Link></>}
+      </div>
+    </section>
   </div></div>
 }
 
